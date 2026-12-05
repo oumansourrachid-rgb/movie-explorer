@@ -21,7 +21,8 @@ function createMovieCard(movie) {
   const year = movie.release_date ? movie.release_date.slice(0, 4) : "N/A";
   const rating = document.createElement("p");
   rating.className = "rating";
-  rating.textContent = "★ " + movie.vote_average.toFixed(1) + " · " + year;
+   const score = movie.vote_average > 0 ? movie.vote_average.toFixed(1) : "N/A";
+  rating.textContent = "★ " + score + " · " + year;
 
   info.append(title, rating);
   card.append(img, info);
