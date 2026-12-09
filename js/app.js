@@ -87,7 +87,7 @@ async function loadMedia(query = "") {
     params.set("q", trimmedQuery);
   }
 
-  const endpoint = "api/movies.php?" + params.toString();
+  const endpoint = "api/movies?" + params.toString();
   const label = currentType === "tv" ? "TV shows" : "movies";
 
   sectionTitle.textContent = trimmedQuery
