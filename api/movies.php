@@ -12,10 +12,22 @@ if ($apiKey === '' || $apiKey === 'your_api_key_here') {
     exit;
 }
 
-$url = 'https://api.themoviedb.org/3/trending/movie/week?api_key=' . urlencode($apiKey);
+$type = ($_GET['type'] ?? 'movie') === 'tv' ? 'tv' : 'movie';
+$query = trim($_GET['q'] ?? '');
+
+if ($query !== '') {
+    $url = 'https://api.themoviedb.org/3/search/' . $type . '?api_key='
+        . urlencode($apiKey)
+        . '&query='
+        . urlencode($query);
+} else {
+    $url = 'https://api.themoviedb.org/3/trending/' . $type . '/week?api_key='
+        . urlencode($apiKey);
+}
 
 $curl = curl_init($url);
 curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($curl, CURLOPT_TIMEOUT, 10);
 $response = curl_exec($curl);
 
 if ($response === false) {
@@ -24,5 +36,4 @@ if ($response === false) {
     exit;
 }
 
-curl_close($curl);
 echo $response;
